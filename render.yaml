@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: internshala-backend
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node index.js
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        value: ${MONGODB_URI}
+      - key: STRIPE_SECRET_KEY
+        value: ${STRIPE_SECRET_KEY}
